@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <title>Amharic Font Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    #preview {
+      margin-top: 20px;
+      font-size: 36px;
+      border: 1px solid #ddd;
+      padding: 20px;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Amharic Font Viewer</h2>
+  
+  <input type="file" id="fontUpload" accept=".ttf,.otf"><br><br>
+  <textarea id="inputText" rows="3" cols="40">ሰላም እንዴት ነህ?</textarea>
+  <button onclick="updatePreview()">Preview</button>
+  
+  <div id="preview">ሰላም እንዴት ነህ?</div>
+
+  <script>
+    let fontName = "uploadedFont";
+
+    document.getElementById("fontUpload").addEventListener("change", function(event) {
+      let file = event.target.files[0];
+      if (file) {
+        let url = URL.createObjectURL(file);
+        let newStyle = document.createElement("style");
+        newStyle.innerHTML = `
+          @font-face {
+            font-family: '${fontName}';
+            src: url('${url}');
+          }
+          #preview {
+            font-family: '${fontName}';
+          }
+        `;
+        document.head.appendChild(newStyle);
+      }
+    });
+
+    function updatePreview() {
+      document.getElementById("preview").innerText = 
+        document.getElementById("inputText").value;
+    }
+  </script>
+</body>
+</html>
